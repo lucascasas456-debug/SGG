@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inicio de sesión del Sistema de Gestión de Gastos (SGG)">
+  <title>SGG - Iniciar Sesión</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <button id="theme-toggle" type="button" class="theme-btn" aria-label="Cambiar entre modo claro y oscuro">
+      🌙 Modo Oscuro
+    </button>
+  </header>
+
+  <main class="login-container">
+    <section class="login-card" aria-labelledby="login-title">
+      <img src="img/imagen.png" alt="Logo del Sistema de Gestión de Gastos" class="logo" width="80" height="80">
+      <h1 id="login-title">Sistema de Gestión de Gastos</h1>
+      <p class="subtitle">Ingresa tus credenciales para continuar</p>
+
+      <form id="login-form" novalidate>
+        <div class="input-group">
+          <label for="username">Usuario o Correo Electrónico</label>
+          <input type="text" id="username" name="username" placeholder="Ej: admin@sgg.com" required autocomplete="username">
+        </div>
+
+        <div class="input-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn-submit">Iniciar Sesión</button>
+      </form>
+
+      <div id="message-box" class="message" role="alert" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
