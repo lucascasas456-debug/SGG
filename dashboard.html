@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel de Gestión de Gastos (CRUD) - SGG">
+  <title>SGG - Panel de Gastos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="dashboard-header">
+    <div>
+      <h1>Sistema de Gestión de Gastos</h1>
+      <p id="user-greeting" class="subtitle" style="margin-bottom:0;">Cargando usuario...</p>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" type="button" class="theme-btn" aria-label="Cambiar entre modo claro y oscuro">🌙 Modo Oscuro</button>
+      <button id="btn-logout" type="button" class="btn-logout">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="summary-card" aria-labelledby="total-label">
+      <div>
+        <h2 id="total-label" style="margin-bottom:0.2rem;">Total Gastado (Activos)</h2>
+        <p class="subtitle" style="margin-bottom:0;">Suma en tiempo real de tus gastos vigentes</p>
+      </div>
+      <div id="total-gastado" class="total-amount">$ 0.00</div>
+    </section>
+
+    <section class="panel-card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Registrar Nuevo Gasto</h2>
+      <form id="gasto-form" novalidate>
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="gasto-monto">Monto ($)</label>
+            <input type="number" id="gasto-monto" step="0.01" min="0.01" placeholder="Ej: 1500.50" required>
+          </div>
+          <div class="input-group">
+            <label for="gasto-fecha">Fecha</label>
+            <input type="date" id="gasto-fecha" required>
+          </div>
+          <div class="input-group">
+            <label for="gasto-categoria">Categoría</label>
+            <select id="gasto-categoria" required>
+              <option value="">Selecciona una categoría...</option>
+              <option value="Alimentación">Alimentación</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Servicios">Servicios</option>
+              <option value="Ocio">Ocio</option>
+              <option value="Salud">Salud</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="gasto-descripcion">Descripción</label>
+            <input type="text" id="gasto-descripcion" placeholder="Ej: Compra supermercado" required>
+          </div>
+        </div>
+        <div class="form-buttons">
+          <button type="submit" id="btn-guardar-gasto" class="btn-submit" style="margin-top:0;">Guardar Gasto</button>
+          <button type="button" id="btn-cancelar-edicion" class="btn-secondary" hidden>Cancelar Edición</button>
+        </div>
+      </form>
+      <div id="message-box" class="message" role="alert" aria-live="polite"></div>
+    </section>
+
+    <section class="panel-card" aria-labelledby="historial-heading">
+      <h2 id="historial-heading">Historial de Gastos</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Categoría</th>
+              <th>Descripción</th>
+              <th>Monto</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-gastos-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-confirmar" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <h2 id="modal-title">Confirmar Eliminación</h2>
+      <p style="margin-top:0.5rem;">¿Estás seguro de que deseas eliminar este gasto? Se aplicará una baja lógica (inactivación).</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-confirmar-baja" class="btn-delete" style="padding:0.6rem 1rem;">Sí, Eliminar</button>
+        <button type="button" id="btn-cancelar-baja" class="btn-secondary" style="padding:0.6rem 1rem;">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/gastos.js"></script>
+</body>
+</html>
