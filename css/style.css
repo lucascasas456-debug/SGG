@@ -1,4 +1,3 @@
-/* Variables para Modo Día (Predeterminado) - Buen contraste WCAG */
 :root {
   --bg-color: #f4f6f9;
   --card-bg: #ffffff;
@@ -12,9 +11,10 @@
   --error-text: #991b1b;
   --success-bg: #dcfce7;
   --success-text: #166534;
+  --req-invalid: #b91c1c;
+  --req-valid: #15803d;
 }
 
-/* Variables para Modo Noche */
 [data-theme="dark"] {
   --bg-color: #121826;
   --card-bg: #1e293b;
@@ -28,6 +28,8 @@
   --error-text: #fecaca;
   --success-bg: #14532d;
   --success-text: #bbf7d0;
+  --req-invalid: #f87171;
+  --req-valid: #4ade80;
 }
 
 * {
@@ -76,13 +78,13 @@ body {
   border-radius: 12px;
   padding: 2rem;
   width: 100%;
-  max-width: 400px;
+  max-width: 440px;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .logo {
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
   object-fit: contain;
 }
 
@@ -99,19 +101,25 @@ h1 {
 
 .input-group {
   text-align: left;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.1rem;
 }
 
 label {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
   font-size: 0.9rem;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 input {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.7rem;
   border: 2px solid var(--border-color);
   border-radius: 8px;
   background-color: var(--input-bg);
@@ -119,9 +127,49 @@ input {
   font-size: 1rem;
 }
 
+.password-wrapper input {
+  padding-right: 3rem;
+}
+
+.toggle-pass-btn {
+  position: absolute;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.3rem;
+}
+
 input:focus {
   outline: 3px solid var(--primary-color);
   border-color: transparent;
+}
+
+.requirements-list {
+  list-style: none;
+  text-align: left;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem;
+  border-radius: 8px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+}
+
+.requirements-list li {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.req-invalid {
+  color: var(--req-invalid);
+}
+
+.req-valid {
+  color: var(--req-valid);
 }
 
 .btn-submit {
@@ -137,8 +185,27 @@ input:focus {
   margin-top: 0.5rem;
 }
 
-.btn-submit:hover {
+.btn-submit:hover:not(:disabled) {
   background-color: var(--primary-hover);
+}
+
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nav-links {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.nav-links a {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .message {

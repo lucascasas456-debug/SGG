@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recuperación de contraseña del Sistema de Gestión de Gastos (SGG)">
+  <title>SGG - Recuperar Contraseña</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <button id="theme-toggle" type="button" class="theme-btn" aria-label="Cambiar tema">🌙 Modo Oscuro</button>
+  </header>
+
+  <main class="login-container">
+    <section class="login-card" aria-labelledby="rec-title">
+      <img src="img/imagen.png" alt="Logo del Sistema de Gestión de Gastos" class="logo" width="80" height="80">
+      <h1 id="rec-title">Recuperar Contraseña</h1>
+      <p class="subtitle">Actualiza tu clave de acceso de forma segura</p>
+
+      <form id="recuperar-form" novalidate>
+        <div class="input-group">
+          <label for="rec-email">Correo Electrónico Registrado</label>
+          <input type="email" id="rec-email" placeholder="Ej: admin@sgg.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="rec-pass">Nueva Contraseña</label>
+          <div class="password-wrapper">
+            <input type="password" id="rec-pass" required>
+            <button type="button" class="toggle-pass-btn" data-target="rec-pass" aria-label="Mostrar clave">👁️</button>
+          </div>
+          <ul class="requirements-list">
+            <li id="req-len" class="req-invalid" data-label="Mínimo 8 caracteres">✗ Mínimo 8 caracteres</li>
+            <li id="req-upper" class="req-invalid" data-label="Al menos 1 mayúscula">✗ Al menos 1 mayúscula</li>
+            <li id="req-lower" class="req-invalid" data-label="Al menos 1 minúscula">✗ Al menos 1 minúscula</li>
+            <li id="req-num" class="req-invalid" data-label="Al menos 1 número">✗ Al menos 1 número</li>
+            <li id="req-special" class="req-invalid" data-label="Al menos 1 símbolo (!@#$%)">✗ Al menos 1 símbolo (!@#$%)</li>
+          </ul>
+        </div>
+
+        <div class="input-group">
+          <label for="rec-pass2">Repetir Nueva Contraseña</label>
+          <div class="password-wrapper">
+            <input type="password" id="rec-pass2" required>
+            <button type="button" class="toggle-pass-btn" data-target="rec-pass2" aria-label="Mostrar clave">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-recuperar" class="btn-submit" disabled>Actualizar Contraseña</button>
+      </form>
+
+      <nav class="nav-links" aria-label="Volver">
+        <a href="index.html">Volver al Inicio de Sesión</a>
+      </nav>
+
+      <div id="message-box" class="message" role="alert" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/recuperar.js"></script>
+</body>
+</html>

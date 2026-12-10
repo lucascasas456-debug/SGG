@@ -1,73 +1,51 @@
-// 1. Usuarios predeterminados de prueba
-const USUARIOS_VALIDOS = [
-  { usuario: "admin@sgg.com", password: "Admin123", nombre: "Administrador" },
-  { usuario: "estudiante@sgg.com", password: "Gastos2026", nombre: "Estudiante" }
-];
-
-// 2. Referencias al DOM
 const loginForm = document.getElementById("login-form");
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
-const messageBox = document.getElementById("message-box");
-const themeToggleBtn = document.getElementById("theme-toggle");
+const btnLogin = document.getElementById("btn-login");
 
-// 3. Función para mostrar mensajes (Principio DRY: no repetir código de alertas)
-function mostrarMensaje(texto, tipo) {
-  messageBox.textContent = texto;
-  messageBox.className = `message ${tipo}`;
-}
+let intentosFallidos = 0;
 
-// 4. Lógica de cambio de tema (Día / Noche) con localStorage
-function aplicarTema(tema) {
-  document.documentElement.setAttribute("data-theme", tema);
-  localStorage.setItem("sgg_tema", tema);
-  themeToggleBtn.textContent = tema === "dark" ? "☀️ Modo Día" : "🌙 Modo Oscuro";
-}
+loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
 
-// Cargar tema guardado al abrir la página
-const temaGuardado = localStorage.getItem("sgg_tema") || "light";
-aplicarTema(temaGuardado);
+  const email = usernameInput.value.trim().toLowerCase();
+  const password = passwordInput.value;
 
-themeToggleBtn.addEventListener("click", () => {
-  const temaActual = document.documentElement.getAttribute("data-theme");
-  const nuevoTema = temaActual === "dark" ? "light" : "dark";
-  aplicarTema(nuevoTema);
-});
-
-// 5. Lógica de validación del formulario de Login
-loginForm.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-
-  const usuarioIngresado = usernameInput.value.trim();
-  const passwordIngresada = passwordInput.value.trim();
-
-  // Validar campos vacíos
-  if (!usuarioIngresado || !passwordIngresada) {
+  if (!email || !password) {
     mostrarMensaje("Por favor, completa todos los campos.", "error");
     return;
   }
 
-  // Buscar si el usuario existe
-  const usuarioEncontrado = USUARIOS_VALIDOS.find(
-    (u) => u.usuario.toLowerCase() === usuarioIngresado.toLowerCase()
-  );
+  const usuarios = obtenerUsuarios();
+  const usuarioEncontrado = usuarios.find((u) => u.email.toLowerCase() === email);
 
   if (!usuarioEncontrado) {
-    mostrarMensaje("Error: El usuario no se encuentra registrado.", "error");
+    mostrarMensaje("Error: El correo electrónico no está registrado.", "error");
     return;
   }
 
-  // Verificar contraseña
-  if (usuarioEncontrado.password !== passwordIngresada) {
-    mostrarMensaje("Error: Contraseña incorrecta.", "error");
+  if (usuarioEncontrado.password !== password) {
+    intentosFallidos++;
+    if (intentosFallidos >= 3) {
+      btnLogin.disabled = true;
+      mostrarMensaje("Bloqueado por seguridad tras 3 intentos fallidos. Espera 30 segundos.", "error");
+      setTimeout(() => {
+        intentosFallidos = 0;
+        btnLogin.disabled = false;
+        mostrarMensaje("Ya puedes volver a intentar iniciar sesión.", "success");
+      }, 30000);
+    } else {
+      mostrarMensaje(`Error: Contraseña incorrecta. Intento ${intentosFallidos} de 3.`, "error");
+    }
     return;
   }
 
-  // Éxito: Guardar sesión en localStorage
+  intentosFallidos = 0;
   localStorage.setItem("sgg_sesion_activa", JSON.stringify({
-    usuario: usuarioEncontrado.usuario,
-    nombre: usuarioEncontrado.nombre
+    email: usuarioEncontrado.email,
+    nombre: usuarioEncontrado.nombre,
+    apellido: usuarioEncontrado.apellido
   }));
 
-  mostrarMensaje(`¡Bienvenido/a, ${usuarioEncontrado.nombre}! Inicio de sesión exitoso.`, "success");
+  mostrarMensaje(`¡Bienvenido/a, ${usuarioEncontrado.nombre} ${usuarioEncontrado.apellido}! Inicio de sesión exitoso.`, "success");
 });

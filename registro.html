@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registro de nuevo usuario en SGG">
+  <title>SGG - Crear Cuenta</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <button id="theme-toggle" type="button" class="theme-btn" aria-label="Cambiar tema">🌙 Modo Oscuro</button>
+  </header>
+  <main class="login-container">
+    <section class="login-card" aria-labelledby="reg-title">
+      <img src="img/imagen.png" alt="Logo SGG" class="logo" width="80" height="80">
+      <h1 id="reg-title">Registro de Usuario</h1>
+      <form id="registro-form" novalidate>
+        <div class="input-group">
+          <label for="nombre">Nombre/s</label>
+          <input type="text" id="nombre" required>
+        </div>
+        <div class="input-group">
+          <label for="apellido">Apellido/s</label>
+          <input type="text" id="apellido" required>
+        </div>
+        <div class="input-group">
+          <label for="fecha-nac">Fecha de Nacimiento</label>
+          <input type="date" id="fecha-nac" required>
+        </div>
+        <div class="input-group">
+          <label for="reg-email">Correo Electrónico</label>
+          <input type="email" id="reg-email" required>
+        </div>
+        <div class="input-group">
+          <label for="reg-pass">Contraseña</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-pass" required>
+            <button type="button" class="toggle-pass-btn" data-target="reg-pass" aria-label="Mostrar clave">👁️</button>
+          </div>
+          <ul class="requirements-list">
+            <li id="req-len" class="req-invalid" data-label="Mínimo 8 caracteres">✗ Mínimo 8 caracteres</li>
+            <li id="req-upper" class="req-invalid" data-label="Al menos 1 mayúscula">✗ Al menos 1 mayúscula</li>
+            <li id="req-lower" class="req-invalid" data-label="Al menos 1 minúscula">✗ Al menos 1 minúscula</li>
+            <li id="req-num" class="req-invalid" data-label="Al menos 1 número">✗ Al menos 1 número</li>
+            <li id="req-special" class="req-invalid" data-label="Al menos 1 símbolo (!@#$%)">✗ Al menos 1 símbolo (!@#$%)</li>
+          </ul>
+        </div>
+        <div class="input-group">
+          <label for="reg-pass2">Repetir Contraseña</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-pass2" required>
+            <button type="button" class="toggle-pass-btn" data-target="reg-pass2" aria-label="Mostrar clave">👁️</button>
+          </div>
+        </div>
+        <button type="submit" id="btn-registro" class="btn-submit" disabled>Registrarse</button>
+      </form>
+      <nav class="nav-links"><a href="index.html">Volver al Inicio de Sesión</a></nav>
+      <div id="message-box" class="message" role="alert" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>
