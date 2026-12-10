@@ -47,5 +47,8 @@ loginForm.addEventListener("submit", (e) => {
     apellido: usuarioEncontrado.apellido
   }));
 
-  mostrarMensaje(`¡Bienvenido/a, ${usuarioEncontrado.nombre} ${usuarioEncontrado.apellido}! Inicio de sesión exitoso.`, "success");
+  mostrarMensaje(`¡Bienvenido/a, ${usuarioEncontrado.nombre}! Redirigiendo...`, "success");
+  setTimeout(() => {
+    window.location.href = "dashboard.html";
+  }, 600);
 });
