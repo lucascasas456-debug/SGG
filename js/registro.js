@@ -6,7 +6,7 @@ regPass.addEventListener("input", () => {
   btnReg.disabled = !evaluarRequisitosPassword(regPass.value);
 });
 
-regForm.addEventListener("submit", (e) => {
+regForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const nombre = document.getElementById("nombre").value.trim();
   const apellido = document.getElementById("apellido").value.trim();
@@ -41,20 +41,32 @@ regForm.addEventListener("submit", (e) => {
     return;
   }
 
-  const usuarios = obtenerUsuarios();
-  if (usuarios.some((u) => u.email.toLowerCase() === email)) {
-    mostrarMensaje("Ese correo electrónico ya está registrado.", "error");
-    return;
-  }
-
   if (pass !== pass2) {
     mostrarMensaje("Las contraseñas no coinciden.", "error");
     return;
   }
 
-  usuarios.push({ nombre, apellido, fechaNac, email, password: pass });
-  guardarUsuarios(usuarios);
-  mostrarMensaje("¡Registro exitoso! Ya puedes iniciar sesión.", "success");
+  await inicializarBaseDeDatos();
+
+  // Verificar en SQLite si el correo ya existe
+  const stmtCheck = db.prepare("SELECT id_usuario FROM usuarios WHERE LOWER(email) = ?");
+  stmtCheck.bind([email]);
+  const yaExiste = stmtCheck.step();
+  stmtCheck.free();
+
+  if (yaExiste) {
+    mostrarMensaje("Ese correo electrónico ya está registrado en SQLite.", "error");
+    return;
+  }
+
+  // Insertar nuevo usuario en SQLite y persistir en OPFS
+  db.run(
+    "INSERT INTO usuarios (nombre, apellido, fecha_nacimiento, email, password) VALUES (?, ?, ?, ?, ?)",
+    [nombre, apellido, fechaNac, email, pass]
+  );
+  await guardarEnOPFS();
+
+  mostrarMensaje("¡Registro exitoso en SQLite! Ya puedes iniciar sesión.", "success");
   regForm.reset();
   evaluarRequisitosPassword("");
   btnReg.disabled = true;

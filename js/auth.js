@@ -1,20 +1,4 @@
-function obtenerUsuarios() {
-  const guardados = localStorage.getItem("usuarios_sgg");
-  if (!guardados) {
-    const iniciales = [
-      { nombre: "Admin", apellido: "Sistema", fechaNac: "2000-01-01", email: "admin@sgg.com", password: "Admin123!" },
-      { nombre: "Lucas", apellido: "Estudiante", fechaNac: "2008-05-10", email: "estudiante@sgg.com", password: "Gastos2026!" }
-    ];
-    localStorage.setItem("usuarios_sgg", JSON.stringify(iniciales));
-    return iniciales;
-  }
-  return JSON.parse(guardados);
-}
-
-function guardarUsuarios(lista) {
-  localStorage.setItem("usuarios_sgg", JSON.stringify(lista));
-}
-
+// ------------------------------
 function mostrarMensaje(texto, tipo) {
   const box = document.getElementById("message-box");
   if (!box) return;
@@ -22,15 +6,16 @@ function mostrarMensaje(texto, tipo) {
   box.className = `message ${tipo}`;
 }
 
+// Control de Tema Día/Noche
 function inicializarTema() {
   const btn = document.getElementById("theme-toggle");
   const aplicar = (tema) => {
     document.documentElement.setAttribute("data-theme", tema);
-    localStorage.setItem("sgg_tema", tema);
+    sessionStorage.setItem("sgg_tema", tema);
     if (btn) btn.textContent = tema === "dark" ? "☀️ Modo Día" : "🌙 Modo Oscuro";
   };
 
-  aplicar(localStorage.getItem("sgg_tema") || "light");
+  aplicar(sessionStorage.getItem("sgg_tema") || "light");
 
   if (btn) {
     btn.addEventListener("click", () => {
@@ -40,6 +25,7 @@ function inicializarTema() {
   }
 }
 
+// Botones Ver / Ocultar contraseña
 function inicializarTogglePassword() {
   document.querySelectorAll(".toggle-pass-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -53,6 +39,7 @@ function inicializarTogglePassword() {
   });
 }
 
+// Evaluar los 5 requisitos 
 function evaluarRequisitosPassword(pass) {
   const reglas = {
     len: pass.length >= 8,
@@ -80,7 +67,6 @@ function evaluarRequisitosPassword(pass) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  obtenerUsuarios();
   inicializarTema();
   inicializarTogglePassword();
 });
