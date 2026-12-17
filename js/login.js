@@ -5,7 +5,7 @@ const btnLogin = document.getElementById("btn-login");
 
 let intentosFallidos = 0;
 
-loginForm.addEventListener("submit", (e) => {
+loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const email = usernameInput.value.trim().toLowerCase();
@@ -16,18 +16,29 @@ loginForm.addEventListener("submit", (e) => {
     return;
   }
 
-  const usuarios = obtenerUsuarios();
-  const usuarioEncontrado = usuarios.find((u) => u.email.toLowerCase() === email);
+  btnLogin.disabled = true;
+  mostrarMensaje("Verificando en base de datos SQLite...", "success");
 
-  if (!usuarioEncontrado) {
-    mostrarMensaje("Error: El correo electrónico no está registrado.", "error");
+  await inicializarBaseDeDatos();
+
+  await descargarRespaldoSupabase(email);
+
+  const stmt = db.prepare("SELECT id_usuario, nombre, apellido, email, password FROM usuarios WHERE LOWER(email) = ?");
+  stmt.bind([email]);
+
+  if (!stmt.step()) {
+    stmt.free();
+    btnLogin.disabled = false;
+    mostrarMensaje("Error: El correo electrónico no está registrado en SQLite.", "error");
     return;
   }
 
-  if (usuarioEncontrado.password !== password) {
+  const fila = stmt.getAsObject();
+  stmt.free();
+
+  if (fila.password !== password) {
     intentosFallidos++;
     if (intentosFallidos >= 3) {
-      btnLogin.disabled = true;
       mostrarMensaje("Bloqueado por seguridad tras 3 intentos fallidos. Espera 30 segundos.", "error");
       setTimeout(() => {
         intentosFallidos = 0;
@@ -35,20 +46,21 @@ loginForm.addEventListener("submit", (e) => {
         mostrarMensaje("Ya puedes volver a intentar iniciar sesión.", "success");
       }, 30000);
     } else {
+      btnLogin.disabled = false;
       mostrarMensaje(`Error: Contraseña incorrecta. Intento ${intentosFallidos} de 3.`, "error");
     }
     return;
   }
 
   intentosFallidos = 0;
-  localStorage.setItem("sgg_sesion_activa", JSON.stringify({
-    email: usuarioEncontrado.email,
-    nombre: usuarioEncontrado.nombre,
-    apellido: usuarioEncontrado.apellido
+  sessionStorage.setItem("sgg_usuario_actual", JSON.stringify({
+    email: fila.email,
+    nombre: fila.nombre,
+    apellido: fila.apellido
   }));
 
-  mostrarMensaje(`¡Bienvenido/a, ${usuarioEncontrado.nombre}! Redirigiendo...`, "success");
+  mostrarMensaje(`¡Bienvenido/a, ${fila.nombre}! Sincronizando y abriendo panel...`, "success");
   setTimeout(() => {
     window.location.href = "dashboard.html";
-  }, 600);
+  }, 500);
 });
